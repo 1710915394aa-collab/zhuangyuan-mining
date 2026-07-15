@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: PageProps) {
           </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-gold-500/18">
-          <Image src="/images/mining-farm-hero.png" alt="ASIC mining facility" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/mining-farm-hero.jpg" alt="ASIC mining facility" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 

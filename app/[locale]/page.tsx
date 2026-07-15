@@ -2,13 +2,17 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
+  BadgeCheck,
+  Banknote,
   Boxes,
   CheckCircle2,
+  ClipboardCheck,
   Clock3,
   Globe2,
   Headphones,
   MessageCircle,
   MonitorCheck,
+  PackageCheck,
   ShieldCheck,
   Ship,
   TestTube2,
@@ -17,6 +21,7 @@ import {
   Zap
 } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
+import { FacilityVideoCard } from "@/components/facility-video-card";
 import { MotionReveal } from "@/components/motion-reveal";
 import { products, siteUrl, whatsappDisplay, whatsappNumber } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
@@ -29,16 +34,29 @@ type PageProps = {
 const hotMinerIds = ["s21-200t", "s19k-pro-120t", "whatsminer-m60s", "s21-xp"];
 const trustIcons = [Boxes, TestTube2, Clock3, Globe2, Zap, Headphones];
 const hostingIcons = [Zap, ShieldCheck, MonitorCheck, Wrench, Globe2];
+const assuranceIcons = [Banknote, BadgeCheck, ClipboardCheck, PackageCheck];
 const realSiteImages = [
   "/images/stock/warehouse-pallets.jpg",
   "/images/stock/warehouse-aisle.jpg",
   "/images/stock/logistics-boxes.jpg"
 ];
-const verificationVideos = [
-  "/videos/stock/data-center-racks.mp4",
-  "/videos/stock/network-switches.mp4",
-  "/videos/stock/server-operation.mp4",
-  "/videos/stock/server-room-walkthrough.mp4"
+const verificationVideoAssets = [
+  {
+    src: "/videos/stock/data-center-racks.mp4",
+    poster: "/images/video-posters/data-center-racks.jpg"
+  },
+  {
+    src: "/videos/stock/network-switches.mp4",
+    poster: "/images/video-posters/network-switches.jpg"
+  },
+  {
+    src: "/videos/stock/server-operation.mp4",
+    poster: "/images/video-posters/server-operation.jpg"
+  },
+  {
+    src: "/videos/stock/server-room-walkthrough.mp4",
+    poster: "/images/video-posters/server-room-walkthrough.jpg"
+  }
 ];
 
 const homeCopy = {
@@ -82,10 +100,10 @@ const homeCopy = {
       ]
     },
     proofPhotos: [
-      ["Warehouse photos", "Ready stock, batch sorting and inventory confirmation"],
-      ["Shipment photos", "Secure packaging, pallet loading and export preparation"],
-      ["Team photos", "Sales, testing and logistics coordination team"],
-      ["Miner testing photos", "Power-on testing, hashrate screen and video verification"]
+      ["Warehouse & batch handling", "Stock sorting, batch identification and inventory confirmation"],
+      ["Export packing workflow", "Protective packing, carton sealing and export preparation"],
+      ["Logistics coordination", "Shipment planning, documentation and delivery communication"],
+      ["ASIC inspection workflow", "Power-on checks, machine status and video verification"]
     ],
     miners: {
       eyebrow: "Hot ASIC Miners",
@@ -137,15 +155,37 @@ const homeCopy = {
         ["Facility walkthrough", "Professional infrastructure view for hosting customers"]
       ]
     },
+    assurance: {
+      eyebrow: "Buyer Protection",
+      title: "Clear Terms Before You Pay",
+      subtitle:
+        "Every quotation should define equipment condition, payment route, inspection evidence and after-sales handling before an order is confirmed.",
+      items: [
+        ["Payment terms", "USDT and bank transfer are supported. Beneficiary and wallet details are confirmed on the proforma invoice before payment."],
+        ["Used miner grading", "Used-machine condition is disclosed by batch, including functional status and visible condition before order confirmation."],
+        ["Pre-shipment testing", "Startup, fan, network and hashrate checks can be documented with machine-specific photos or video."],
+        ["After-sales process", "Serial number, photos and video are used for remote diagnosis, repair coordination and eligible parts support."]
+      ],
+      checklistTitle: "Order confirmation checklist",
+      checklist: [
+        "Model, quantity, condition and price validity window",
+        "Payment method, beneficiary account or wallet confirmed on invoice",
+        "Machine batch, serial number photos or testing video before shipment",
+        "Packing photos, logistics method and tracking update",
+        "After-sales contact path and remote diagnosis process"
+      ]
+    },
     faq: {
       eyebrow: "FAQ",
       title: "Buyer Questions",
       subtitle: "Clear answers for ASIC miner buyers and hosting customers before they request a quote.",
       items: [
-        ["Are miners tested before shipment?", "Yes, all miners are tested and video verified."],
-        ["Can you provide hosting?", "Yes."],
-        ["Which payment methods do you support?", "USDT / Bank Transfer."],
-        ["Do you support global shipping?", "Yes."]
+        ["Are miners tested before shipment?", "Yes. Startup, fan, network and hashrate status can be checked, with machine-specific video available on request."],
+        ["How are used miners graded?", "Condition is disclosed by batch, including functional status and visible appearance before order confirmation."],
+        ["Can you provide hosting?", "Yes. Hosting plans can include installation, monitoring, maintenance coordination and remote status communication."],
+        ["Which payment methods do you support?", "USDT and bank transfer. Final payment instructions are confirmed on the proforma invoice."],
+        ["Do you support global shipping?", "Yes. Air, sea and project logistics are available depending on destination and quantity."],
+        ["What after-sales support is included?", "We use serial numbers, photos and video for remote diagnosis and coordinate eligible repair or parts support."]
       ]
     },
     finalCta: {
@@ -192,10 +232,10 @@ const homeCopy = {
       ]
     },
     proofPhotos: [
-      ["仓库照片", "现货库存、批次分拣和库存确认"],
-      ["发货照片", "安全包装、托盘装载和出口准备"],
-      ["团队照片", "销售、测试和物流协同团队"],
-      ["矿机测试照片", "开机测试、算力界面和视频验机"]
+      ["仓储与批次处理", "库存分拣、批次识别和库存确认"],
+      ["出口包装流程", "防护包装、纸箱封装和出口准备"],
+      ["物流协调", "运输规划、单据准备和交付沟通"],
+      ["ASIC 验机流程", "开机检查、机器状态和视频确认"]
     ],
     miners: {
       eyebrow: "热门 ASIC 矿机",
@@ -245,15 +285,36 @@ const homeCopy = {
         ["矿场环境走访", "为托管客户展示更专业的基础设施形象"]
       ]
     },
+    assurance: {
+      eyebrow: "买家保障",
+      title: "付款前明确全部交易条件",
+      subtitle: "正式下单前，报价应明确机器成色、付款路径、验机证明和售后处理方式。",
+      items: [
+        ["付款方式", "支持 USDT 和银行转账。付款前通过形式发票确认收款账户或钱包信息。"],
+        ["二手机成色分级", "按批次披露二手机功能状态和外观情况，在确认订单前说明机器条件。"],
+        ["发货前验机", "可记录开机、风扇、网络和算力检查，并提供对应机器的照片或视频。"],
+        ["售后处理流程", "通过序列号、照片和视频进行远程诊断，并协调维修和符合条件的备件支持。"]
+      ],
+      checklistTitle: "下单前确认清单",
+      checklist: [
+        "型号、数量、机器成色和报价有效期",
+        "付款方式、收款账户或钱包以发票确认为准",
+        "机器批次、序列号照片或发货前测试视频",
+        "包装照片、物流方式和跟踪更新",
+        "售后联系人、远程诊断和处理流程"
+      ]
+    },
     faq: {
       eyebrow: "常见问题",
       title: "买家常见问题",
       subtitle: "在客户询价前，清晰回答矿机采购和托管客户最关心的问题。",
       items: [
-        ["矿机发货前会测试吗？", "会，所有矿机都会测试，并可提供视频确认。"],
-        ["你们可以提供矿机托管吗？", "可以。"],
-        ["支持哪些付款方式？", "支持 USDT / 银行转账。"],
-        ["支持全球发货吗？", "支持。"]
+        ["矿机发货前会测试吗？", "会。可检查开机、风扇、网络和算力状态，并按需提供对应机器的视频。"],
+        ["二手机如何划分成色？", "按批次披露功能状态和外观情况，在确认订单前说明机器条件。"],
+        ["你们可以提供矿机托管吗？", "可以。托管方案可包括安装、监控、维护协调和远程状态沟通。"],
+        ["支持哪些付款方式？", "支持 USDT 和银行转账，最终付款信息以形式发票确认为准。"],
+        ["支持全球发货吗？", "支持。根据目的地和数量安排空运、海运或项目物流。"],
+        ["售后支持包括什么？", "通过序列号、照片和视频进行远程诊断，并协调符合条件的维修或备件支持。"]
       ]
     },
     finalCta: {
@@ -343,7 +404,7 @@ export default async function HomePage({ params }: PageProps) {
 
       <section className="relative isolate overflow-hidden bg-black">
         <Image
-          src="/images/mining-farm-hero.png"
+          src="/images/mining-farm-hero.jpg"
           alt="Zhongyuan Technology ASIC miner warehouse and mining facility"
           fill
           priority
@@ -539,30 +600,46 @@ export default async function HomePage({ params }: PageProps) {
         <div className="section-shell">
           <SectionHeading eyebrow={copy.videos.eyebrow} title={copy.videos.title} subtitle={copy.videos.subtitle} />
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {copy.videos.items.map(([title, text], index) => (
-              <div key={title} className="rounded-lg border border-white/10 bg-black/40 p-4">
-                <div className="relative aspect-video overflow-hidden rounded-lg border border-gold-500/18 bg-black">
-                  <video
-                    className="h-full w-full object-cover"
-                    src={verificationVideos[index]}
-                    aria-label={title}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="none"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-                </div>
-                <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-stone-400">{text}</p>
-              </div>
-            ))}
+            {copy.videos.items.map(([title, text], index) => {
+              const asset = verificationVideoAssets[index];
+              return asset ? <FacilityVideoCard key={title} title={title} text={text} src={asset.src} poster={asset.poster} /> : null;
+            })}
           </div>
         </div>
       </section>
 
       <section className="bg-black py-16">
+        <div className="section-shell">
+          <SectionHeading eyebrow={copy.assurance.eyebrow} title={copy.assurance.title} subtitle={copy.assurance.subtitle} />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {copy.assurance.items.map(([title, text], index) => {
+              const Icon = assuranceIcons[index] || ShieldCheck;
+              return (
+                <MotionReveal key={title} delay={index * 0.04}>
+                  <article className="h-full rounded-lg border border-white/10 bg-white/[0.035] p-5">
+                    <Icon className="size-6 text-gold-500" aria-hidden="true" />
+                    <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-stone-400">{text}</p>
+                  </article>
+                </MotionReveal>
+              );
+            })}
+          </div>
+          <div className="mt-6 rounded-lg border border-gold-500/20 bg-[linear-gradient(135deg,rgba(212,175,55,0.12),rgba(255,255,255,0.025))] p-5">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-500">{copy.assurance.checklistTitle}</p>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+              {copy.assurance.checklist.map((item) => (
+                <div key={item} className="flex gap-3 rounded-lg border border-white/10 bg-black/30 p-3">
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-gold-500" aria-hidden="true" />
+                  <p className="text-sm leading-6 text-stone-300">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-gold-500/12 bg-ink-950 py-16">
         <div className="section-shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading eyebrow={copy.faq.eyebrow} title={copy.faq.title} subtitle={copy.faq.subtitle} />
           <div className="grid gap-4">

@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { TrackingPixels } from "@/components/tracking-pixels";
 import "./globals.css";
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.zhongyuan-tech.shop"),
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/mining-farm-hero.png",
+        url: "/images/mining-farm-hero.jpg",
         width: 1680,
         height: 945,
         alt: "Zhongyuan Technology ASIC mining website"
@@ -42,8 +45,13 @@ export const metadata: Metadata = {
     title: "Zhongyuan Technology | ASIC Miner Supplier & Hosting Service",
     description:
       "Professional ASIC miner supplier and mining hosting service for Antminer, Whatsminer, global shipping and quote-based procurement.",
-    images: ["/images/mining-farm-hero.png"]
-  }
+    images: ["/images/mining-farm-hero.jpg"]
+  },
+  verification: googleVerification
+    ? {
+        google: googleVerification
+      }
+    : undefined
 };
 
 export const viewport: Viewport = {
@@ -55,7 +63,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <TrackingPixels />
+      </body>
     </html>
   );
 }

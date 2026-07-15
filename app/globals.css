@@ -47,6 +47,22 @@ body {
   text-wrap: balance;
 }
 
+.control-input {
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: #fff;
+  outline: none;
+}
+
+.control-input:focus {
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

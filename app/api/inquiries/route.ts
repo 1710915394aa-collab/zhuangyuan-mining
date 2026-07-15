@@ -8,6 +8,17 @@ function clean(value: unknown) {
   return typeof value === "string" ? value.trim().slice(0, 1200) : "";
 }
 
+export async function GET() {
+  const configured = Boolean(getSupabaseAdmin());
+
+  return NextResponse.json({
+    ok: true,
+    service: "inquiries",
+    configured,
+    storage: configured ? "supabase" : "missing-env"
+  });
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();

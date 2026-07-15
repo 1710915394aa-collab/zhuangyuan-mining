@@ -56,7 +56,7 @@ export function SeoLandingPageView({ page }: { page: SeoLandingPage }) {
       <SiteHeader locale="en" />
       <main className="bg-ink-950">
         <section className="relative overflow-hidden bg-black">
-          <Image src="/images/mining-farm-hero.png" alt={page.h1} fill priority sizes="100vw" className="object-cover opacity-50" />
+          <Image src="/images/mining-farm-hero.jpg" alt={page.h1} fill priority sizes="100vw" className="object-cover opacity-50" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#0B0B0B_0%,rgba(11,11,11,0.9)_46%,rgba(11,11,11,0.42)_100%)]" />
           <div className="section-shell relative grid min-h-[74vh] items-center gap-8 py-16 lg:grid-cols-[1fr_0.8fr]">
             <MotionReveal>

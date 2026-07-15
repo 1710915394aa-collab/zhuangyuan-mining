@@ -4,6 +4,7 @@ import { MessageCircle, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { dict, products, whatsappNumber } from "@/lib/content";
+import { trackLead } from "@/lib/tracking";
 
 type InquiryKind = "quote" | "hosting" | "contact";
 
@@ -45,6 +46,12 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
         throw new Error("request failed");
       }
 
+      trackLead({
+        kind,
+        product: typeof payload.product === "string" ? payload.product : typeof payload.machine_type === "string" ? payload.machine_type : undefined,
+        quantity: typeof payload.quantity === "string" ? payload.quantity : undefined,
+        locale
+      });
       setStatus("success");
       setMessage(t.common.sent);
       event.currentTarget.reset();

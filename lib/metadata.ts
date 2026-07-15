@@ -41,7 +41,7 @@ export function createMetadata({ locale, path = "", title, description, keywords
       type: "website",
       images: [
         {
-          url: "/images/mining-farm-hero.png",
+          url: "/images/mining-farm-hero.jpg",
           width: 1680,
           height: 945,
           alt: "Zhongyuan Technology ASIC mining farm"
@@ -52,7 +52,7 @@ export function createMetadata({ locale, path = "", title, description, keywords
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/mining-farm-hero.png"]
+      images: ["/images/mining-farm-hero.jpg"]
     },
     category: "technology"
   };

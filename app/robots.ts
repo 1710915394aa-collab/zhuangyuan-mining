@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/"
+      allow: "/",
+      disallow: ["/en/automation", "/zh/automation", "/purchase-link-jy20240430.html"]
     },
     sitemap: `${siteUrl}/sitemap.xml`
   };
