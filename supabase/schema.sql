@@ -40,12 +40,14 @@ create table if not exists public.inquiries (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('quote', 'hosting', 'contact')),
   name text not null,
+  company text,
   country text,
   whatsapp text,
   email text,
   product text,
   machine_type text,
   quantity text,
+  purchase_timeline text,
   message text,
   locale text,
   source text not null default 'website',
@@ -59,6 +61,8 @@ create table if not exists public.inquiries (
 alter table public.inquiries add column if not exists page_url text;
 alter table public.inquiries add column if not exists user_agent text;
 alter table public.inquiries add column if not exists referrer text;
+alter table public.inquiries add column if not exists company text;
+alter table public.inquiries add column if not exists purchase_timeline text;
 
 alter table public.products enable row level security;
 alter table public.blog_posts enable row level security;

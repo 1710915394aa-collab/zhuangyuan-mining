@@ -36,9 +36,15 @@ const trustIcons = [Boxes, TestTube2, Clock3, Globe2, Zap, Headphones];
 const hostingIcons = [Zap, ShieldCheck, MonitorCheck, Wrench, Globe2];
 const assuranceIcons = [Banknote, BadgeCheck, ClipboardCheck, PackageCheck];
 const realSiteImages = [
-  "/images/stock/warehouse-pallets.jpg",
-  "/images/stock/warehouse-aisle.jpg",
-  "/images/stock/logistics-boxes.jpg"
+  "/images/real-container-miners.jpg",
+  "/images/real-hydro-facility.jpg",
+  "/images/real-cooling-panel.jpg",
+  "/images/mining-farm-hero.jpg"
+];
+const logisticsImages = [
+  "/images/logistics/air-freight-loading.jpg",
+  "/images/logistics/shipment-preparation.jpg",
+  "/images/logistics/container-port-wide.jpg"
 ];
 const verificationVideoAssets = [
   {
@@ -61,7 +67,7 @@ const verificationVideoAssets = [
 
 const homeCopy = {
   en: {
-    metaTitle: "Reliable ASIC Miner Supplier & Hosting Partner | Zhongyuan Technology",
+    metaTitle: "Reliable ASIC Miner Supplier & Hosting Partner",
     metaDescription:
       "Zhongyuan Technology supplies new and used ASIC miners with daily updated prices, global shipping, mining hosting and video inspection before shipment.",
     brandEyebrow: "Zhongyuan Technology",
@@ -100,10 +106,10 @@ const homeCopy = {
       ]
     },
     proofPhotos: [
-      ["Warehouse & batch handling", "Stock sorting, batch identification and inventory confirmation"],
-      ["Export packing workflow", "Protective packing, carton sealing and export preparation"],
-      ["Logistics coordination", "Shipment planning, documentation and delivery communication"],
-      ["ASIC inspection workflow", "Power-on checks, machine status and video verification"]
+      ["Containerized miner deployment", "Operating equipment documented in a containerized mining environment"],
+      ["Hydro-cooling infrastructure", "Pipework and distribution systems used for liquid-cooled deployment"],
+      ["Cooling system inspection", "Cooling equipment and installation details from the operating site"],
+      ["Facility operation overview", "High-density ASIC operation and controlled hosting environment"]
     ],
     miners: {
       eyebrow: "Hot ASIC Miners",
@@ -134,14 +140,15 @@ const homeCopy = {
       ]
     },
     shipments: {
-      eyebrow: "Recent Shipments",
-      title: "Shipment Proof For Real Buyers",
+      eyebrow: "Export Logistics",
+      title: "Delivery Workflows For Overseas Orders",
       subtitle:
-        "Professional delivery and logistics examples for overseas mining customers, with order-specific inspection proof available during quotation.",
+        "Representative logistics workflows are shown below. Order-specific quantities, routes, packing evidence and tracking are confirmed during quotation.",
+      mediaNote: "Illustrative logistics photography from Unsplash and Pexels. Order-specific proof is provided separately.",
       items: [
-        ["40x S21", "Kazakhstan", "Air shipment with pre-delivery testing"],
-        ["120x S19k Pro", "Ethiopia", "Bulk packing and hosting deployment support"],
-        ["60x Whatsminer", "UAE", "Warehouse video inspection and export logistics"]
+        ["Air freight batch", "Central Asia", "Pre-shipment testing, export packing and tracking coordination"],
+        ["Bulk pallet order", "Africa", "Batch identification, protective packing and customs-document support"],
+        ["Hosting deployment", "Middle East", "Machine verification, project logistics and installation coordination"]
       ]
     },
     videos: {
@@ -195,7 +202,7 @@ const homeCopy = {
     }
   },
   zh: {
-    metaTitle: "可靠的 ASIC 矿机供应与托管服务商 | 中源科技",
+    metaTitle: "可靠的 ASIC 矿机供应与托管服务商",
     metaDescription: "中源科技供应全新与二手 ASIC 矿机，提供每日更新报价、全球发货、矿机托管和发货前视频验机服务。",
     brandEyebrow: "中源科技",
     headline: "可靠的 ASIC 矿机供应与托管合作伙伴",
@@ -232,10 +239,10 @@ const homeCopy = {
       ]
     },
     proofPhotos: [
-      ["仓储与批次处理", "库存分拣、批次识别和库存确认"],
-      ["出口包装流程", "防护包装、纸箱封装和出口准备"],
-      ["物流协调", "运输规划、单据准备和交付沟通"],
-      ["ASIC 验机流程", "开机检查、机器状态和视频确认"]
+      ["集装箱矿机部署", "集装箱矿场运行设备与现场环境记录"],
+      ["液冷基础设施", "液冷部署使用的管路和分配系统"],
+      ["冷却系统检查", "运行现场的冷却设备和安装细节"],
+      ["矿场运行概览", "高密度 ASIC 设备运行与托管环境"]
     ],
     miners: {
       eyebrow: "热门 ASIC 矿机",
@@ -265,13 +272,14 @@ const homeCopy = {
       ]
     },
     shipments: {
-      eyebrow: "近期发货",
-      title: "给真实买家的发货证明",
-      subtitle: "面向海外矿机客户的专业交付与物流展示。具体订单的验机和发货证明可在询价沟通时提供。",
+      eyebrow: "出口物流",
+      title: "海外订单交付流程",
+      subtitle: "以下展示典型物流方案。具体订单数量、路线、包装证明和跟踪信息会在报价阶段确认。",
+      mediaNote: "物流示意图片来源于 Unsplash 和 Pexels，具体订单证明会单独提供。",
       items: [
-        ["40 台 S21", "哈萨克斯坦", "空运发货，发货前完成测试"],
-        ["120 台 S19k Pro", "埃塞俄比亚", "批量包装，并支持托管部署"],
-        ["60 台 Whatsminer", "阿联酋", "仓库视频验机和出口物流支持"]
+        ["空运批次", "中亚地区", "发货前测试、出口包装和跟踪协调"],
+        ["托盘批量订单", "非洲地区", "批次识别、防护包装和清关资料支持"],
+        ["托管部署订单", "中东地区", "机器验证、项目物流和安装协调"]
       ]
     },
     videos: {
@@ -579,7 +587,14 @@ export default async function HomePage({ params }: PageProps) {
               <MotionReveal key={batch} delay={index * 0.05}>
                 <article className="surface-panel overflow-hidden rounded-lg">
                   <div className="relative aspect-[16/10]">
-                    <Image src={realSiteImages[index % realSiteImages.length]} alt={`${batch} shipment to ${country}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" style={{ objectPosition: `${30 + index * 20}% center` }} />
+                    <Image
+                      src={logisticsImages[index % logisticsImages.length]}
+                      alt={`${batch} delivery workflow for ${country}`}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
+                      style={{ objectPosition: `${30 + index * 20}% center` }}
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                     <Ship className="absolute bottom-4 left-4 size-6 text-gold-500" aria-hidden="true" />
                   </div>
@@ -593,6 +608,7 @@ export default async function HomePage({ params }: PageProps) {
               </MotionReveal>
             ))}
           </div>
+          <p className="mt-5 text-xs leading-5 text-stone-500">{copy.shipments.mediaNote}</p>
         </div>
       </section>
 

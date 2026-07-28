@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
 import { blogArticles, siteUrl } from "@/lib/content";
 import { locales } from "@/lib/i18n";
+import { legalSlugs } from "@/lib/legal";
 import { seoLandingPages } from "@/lib/seo-pages";
 
-const staticPages = ["", "/products", "/hosting", "/mining-calculator", "/about", "/blog", "/contact"];
+const staticPages = [
+  "",
+  "/products",
+  "/hosting",
+  "/mining-calculator",
+  "/about",
+  "/blog",
+  "/contact",
+  ...legalSlugs.map((slug) => `/${slug}`)
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

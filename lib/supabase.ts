@@ -3,12 +3,14 @@ import { createClient } from "@supabase/supabase-js";
 export type InquiryInsert = {
   kind: "quote" | "hosting" | "contact";
   name: string;
+  company?: string;
   country?: string;
   whatsapp?: string;
   email?: string;
   product?: string;
   machine_type?: string;
   quantity?: string;
+  purchase_timeline?: string;
   message?: string;
   locale?: string;
   source?: string;

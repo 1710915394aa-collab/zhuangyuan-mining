@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifyNewInquiry } from "@/lib/inquiry-notifications";
 import { getSupabaseAdmin, type InquiryInsert } from "@/lib/supabase";
 
 const allowedKinds = new Set(["quote", "hosting", "contact"]);
@@ -42,12 +43,14 @@ export async function POST(request: Request) {
     const payload: InquiryInsert = {
       kind,
       name: clean(body.name),
+      company: clean(body.company),
       country: clean(body.country),
       whatsapp,
       email,
       product: clean(body.product),
       machine_type: clean(body.machine_type),
       quantity: clean(body.quantity),
+      purchase_timeline: clean(body.purchase_timeline),
       message: clean(body.message),
       locale: clean(body.locale),
       source: clean(body.source) || "website",
@@ -65,13 +68,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Inquiry storage is not configured", stored: false }, { status: 503 });
     }
 
-    const { error } = await supabase.from("inquiries").insert(payload);
+    const { data, error } = await supabase.from("inquiries").insert(payload).select("id").single();
 
-    if (error) {
+    if (error || !data?.id) {
       return NextResponse.json({ ok: false, error: "Database insert failed" }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true, stored: true });
+    const notification = await notifyNewInquiry(payload, data.id);
+
+    return NextResponse.json({
+      ok: true,
+      stored: true,
+      reference: data.id.slice(0, 8).toUpperCase(),
+      notified: notification.delivered.length > 0
+    });
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }

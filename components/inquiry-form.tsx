@@ -1,8 +1,10 @@
 ﻿"use client";
 
 import { MessageCircle, Send } from "lucide-react";
+import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/i18n";
 import { dict, products, whatsappNumber } from "@/lib/content";
 import { trackLead } from "@/lib/tracking";
 
@@ -23,10 +25,19 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
     setStatus("submitting");
     setMessage("");
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
+    const email = typeof payload.email === "string" ? payload.email.trim() : "";
+    const whatsapp = typeof payload.whatsapp === "string" ? payload.whatsapp.trim() : "";
+
+    if (!email && !whatsapp) {
+      setStatus("error");
+      setMessage(locale === "zh" ? "请填写 WhatsApp 或邮箱，至少保留一种联系方式。" : "Enter a WhatsApp number or email address.");
+      return;
+    }
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -40,7 +51,7 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
           page_url: typeof window !== "undefined" ? window.location.href : ""
         })
       });
-      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; reference?: string } | null;
 
       if (!response.ok || !result?.ok) {
         throw new Error("request failed");
@@ -53,8 +64,12 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
         locale
       });
       setStatus("success");
-      setMessage(t.common.sent);
-      event.currentTarget.reset();
+      setMessage(
+        result.reference
+          ? `${t.common.sent} ${locale === "zh" ? "询盘编号" : "Reference"}: ${result.reference}`
+          : t.common.sent
+      );
+      form.reset();
     } catch {
       setStatus("error");
       setMessage(t.common.failed);
@@ -63,14 +78,20 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
 
   const intro =
     kind === "hosting" ? t.forms.hostingMessage : kind === "quote" ? t.forms.quoteMessage : t.forms.contactMessage;
+  const whatsappText = encodeURIComponent(
+    locale === "zh"
+      ? `你好，我想咨询${defaultProduct ? ` ${defaultProduct}` : " ASIC 矿机"}的最新报价。`
+      : `Hello, I would like a current quote for${defaultProduct ? ` ${defaultProduct}` : " ASIC miners"}.`
+  );
 
   return (
     <form onSubmit={handleSubmit} className="surface-panel rounded-lg p-5">
       <p className="mb-5 text-sm leading-6 text-stone-400">{intro}</p>
       <input type="text" name="company_url" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t.common.name} name="name" required />
-        <Field label={t.common.country} name="country" />
+        <Field label={t.common.name} name="name" required autoComplete="name" />
+        <Field label={locale === "zh" ? "公司名称（选填）" : "Company (optional)"} name="company" autoComplete="organization" />
+        <Field label={t.common.country} name="country" autoComplete="country-name" />
         {kind === "hosting" ? (
           <Field label={t.common.machineType} name="machine_type" />
         ) : (
@@ -91,8 +112,21 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
           </label>
         )}
         <Field label={t.common.quantity} name="quantity" />
-        <Field label={t.common.whatsapp} name="whatsapp" required />
-        <Field label={t.common.email} name="email" type="email" />
+        <label className="grid gap-2">
+          <span className="text-sm font-medium text-stone-300">{locale === "zh" ? "预计采购时间" : "Purchase timeline"}</span>
+          <select
+            name="purchase_timeline"
+            defaultValue=""
+            className="min-h-12 rounded-lg border border-white/10 bg-black/50 px-3 text-sm text-white outline-none focus:border-gold-500/60"
+          >
+            <option value="">{locale === "zh" ? "请选择" : "Select timeline"}</option>
+            <option value="Within 7 days">{locale === "zh" ? "7 天内" : "Within 7 days"}</option>
+            <option value="Within 30 days">{locale === "zh" ? "30 天内" : "Within 30 days"}</option>
+            <option value="Researching">{locale === "zh" ? "正在了解" : "Researching"}</option>
+          </select>
+        </label>
+        <Field label={`${t.common.whatsapp} (${locale === "zh" ? "或邮箱" : "or email"})`} name="whatsapp" autoComplete="tel" inputMode="tel" />
+        <Field label={`${t.common.email} (${locale === "zh" ? "或 WhatsApp" : "or WhatsApp"})`} name="email" type="email" autoComplete="email" />
         <label className="grid gap-2 sm:col-span-2">
           <span className="text-sm font-medium text-stone-300">{t.common.message}</span>
           <textarea
@@ -102,6 +136,17 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
           />
         </label>
       </div>
+
+      <label className="mt-5 flex items-start gap-3 rounded-lg border border-white/10 bg-black/30 p-4">
+        <input type="checkbox" name="privacy_consent" required className="mt-1 size-4 accent-[#D4AF37]" />
+        <span className="text-xs leading-5 text-stone-400">
+          {locale === "zh" ? "我同意中源科技使用以上信息处理报价，并已阅读" : "I agree that Zhongyuan Technology may use this information to handle my quotation request, and I have read the"}{" "}
+          <Link href={localizedPath(locale, "/privacy-policy")} className="font-semibold text-gold-100 hover:text-gold-300">
+            {locale === "zh" ? "隐私政策" : "Privacy Policy"}
+          </Link>
+          {locale === "zh" ? "。" : "."}
+        </span>
+      </label>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <button
@@ -113,7 +158,7 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
           {status === "submitting" ? t.common.sending : t.common.sendInquiry}
         </button>
         <a
-          href={`https://wa.me/${whatsappNumber}`}
+          href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`}
           target="_blank"
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gold-500/35 px-5 py-3 text-sm font-semibold text-gold-100 hover:bg-gold-500/10"
         >
@@ -123,7 +168,17 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
       </div>
 
       {message ? (
-        <p className={`mt-4 text-sm ${status === "success" ? "text-emerald-300" : "text-red-300"}`}>{message}</p>
+        <p
+          role={status === "error" ? "alert" : "status"}
+          aria-live="polite"
+          className={`mt-4 rounded-lg border px-4 py-3 text-sm ${
+            status === "success"
+              ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+              : "border-red-400/25 bg-red-400/10 text-red-200"
+          }`}
+        >
+          {message}
+        </p>
       ) : null}
     </form>
   );
@@ -133,12 +188,16 @@ function Field({
   label,
   name,
   type = "text",
-  required = false
+  required = false,
+  autoComplete,
+  inputMode
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  autoComplete?: string;
+  inputMode?: "text" | "tel" | "email" | "numeric";
 }) {
   return (
     <label className="grid gap-2">
@@ -147,6 +206,8 @@ function Field({
         name={name}
         type={type}
         required={required}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
         className="min-h-12 rounded-lg border border-white/10 bg-black/50 px-3 text-sm text-white outline-none focus:border-gold-500/60"
       />
     </label>

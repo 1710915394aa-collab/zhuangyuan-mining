@@ -1,8 +1,15 @@
-import { Mail, MessageCircle, Send, Smartphone } from "lucide-react";
+import { Clock3, Mail, MessageCircle, Send, Smartphone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/inquiry-form";
 import { ButtonLink } from "@/components/button-link";
-import { dict, whatsappDisplay, whatsappNumber } from "@/lib/content";
+import {
+  dict,
+  salesEmail,
+  telegramHandle,
+  wechatNumber,
+  whatsappDisplay,
+  whatsappNumber
+} from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 
@@ -31,9 +38,6 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   const locale = rawLocale as Locale;
   const t = dict[locale];
   const query = searchParams ? await searchParams : {};
-  const email = "1710915394@qq.com";
-  const telegram = "@jackeik";
-  const wechat = "13674067667";
 
   return (
     <div className="bg-ink-950">
@@ -58,15 +62,19 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
             <div className="mt-6 grid gap-3 text-sm text-stone-300">
               <p className="flex items-center gap-2">
                 <Mail className="size-4 text-gold-500" aria-hidden="true" />
-                Email: {email}
+                Email: {salesEmail}
               </p>
               <p className="flex items-center gap-2">
                 <Send className="size-4 text-gold-500" aria-hidden="true" />
-                Telegram: {telegram}
+                Telegram: {telegramHandle}
               </p>
               <p className="flex items-center gap-2">
                 <Smartphone className="size-4 text-gold-500" aria-hidden="true" />
-                WeChat: {wechat}
+                WeChat: {wechatNumber}
+              </p>
+              <p className="flex items-center gap-2">
+                <Clock3 className="size-4 text-gold-500" aria-hidden="true" />
+                {locale === "zh" ? "工作时间内尽快回复" : "Replies during business hours, UTC+8"}
               </p>
             </div>
           </div>
@@ -74,7 +82,27 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
       </section>
 
       <section className="section-shell py-14">
-        <InquiryForm locale={locale} kind="contact" defaultProduct={query.product || ""} />
+        <div className="grid gap-6 lg:grid-cols-[0.68fr_1.32fr]">
+          <aside className="rounded-lg border border-gold-500/20 bg-gold-500/[0.06] p-6">
+            <p className="text-sm font-semibold uppercase text-gold-500">
+              {locale === "zh" ? "快速获得准确报价" : "For an accurate quote"}
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-white">
+              {locale === "zh" ? "请准备以下信息" : "Include these details"}
+            </h2>
+            <ul className="mt-5 grid gap-3 text-sm leading-6 text-stone-300">
+              {(locale === "zh"
+                ? ["矿机型号与数量", "全新或二手机需求", "目的地国家和城市", "是否需要矿机托管", "预计采购时间"]
+                : ["Miner model and quantity", "New or used condition", "Destination country and city", "Whether hosting is required", "Expected purchase timeline"]
+              ).map((item) => (
+                <li key={item} className="rounded-lg border border-white/10 bg-black/25 px-4 py-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </aside>
+          <InquiryForm locale={locale} kind="contact" defaultProduct={query.product || ""} />
+        </div>
       </section>
     </div>
   );

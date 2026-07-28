@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { TrackingPixels } from "@/components/tracking-pixels";
+import { CookieConsent } from "@/components/cookie-consent";
 import "./globals.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -61,11 +61,18 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const trackingConfigured = Boolean(
+    process.env.NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID ||
+      process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ||
+      process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+      process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID
+  );
+
   return (
     <html lang="en">
       <body>
         {children}
-        <TrackingPixels />
+        <CookieConsent trackingConfigured={trackingConfigured} />
       </body>
     </html>
   );

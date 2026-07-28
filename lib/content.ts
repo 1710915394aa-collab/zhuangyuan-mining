@@ -15,6 +15,9 @@ import type { Locale } from "./i18n";
 export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "8613674067667";
 export const whatsappDisplay = "+8613674067667";
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.zhongyuan-tech.shop";
+export const salesEmail = process.env.NEXT_PUBLIC_SALES_EMAIL || "1710915394@qq.com";
+export const telegramHandle = "@jackeik";
+export const wechatNumber = "13674067667";
 
 export type Availability = "Available" | "Limited" | "Pre-order";
 

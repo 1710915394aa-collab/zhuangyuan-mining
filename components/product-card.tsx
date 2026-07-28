@@ -16,12 +16,14 @@ export function ProductCard({ product, locale, compact = false }: ProductCardPro
   const contactHref = `${localizedPath(locale, "/contact")}?product=${encodeURIComponent(product.model)}`;
 
   const specs = [
-    [t.common.hashRate, product.hashRate],
     [t.common.power, product.power],
     [t.common.efficiency, product.efficiency],
     [t.common.weight, product.weight],
+    [t.common.noise, product.noise],
+    [t.common.cooling, product.cooling],
     [t.common.moq, product.moq],
-    [t.common.hostingAvailable, product.hostingAvailable ? t.common.yes : t.common.no]
+    [t.common.hostingAvailable, product.hostingAvailable ? t.common.yes : t.common.no],
+    [t.common.shipping, product.shipping]
   ];
 
   return (
@@ -48,7 +50,7 @@ export function ProductCard({ product, locale, compact = false }: ProductCardPro
       </div>
 
       <dl className="mt-5 grid gap-3 text-sm">
-        {specs.slice(compact ? 0 : 0, compact ? 5 : specs.length).map(([label, value]) => (
+        {specs.slice(0, compact ? 5 : specs.length).map(([label, value]) => (
           <div key={label} className="flex justify-between gap-4 border-b border-white/10 pb-2 last:border-b-0">
             <dt className="text-stone-400">{label}</dt>
             <dd className="text-right font-medium text-stone-100">{value}</dd>
@@ -57,6 +59,11 @@ export function ProductCard({ product, locale, compact = false }: ProductCardPro
       </dl>
 
       <div className="mt-auto pt-5">
+        <p className="mb-4 rounded-lg border border-gold-500/15 bg-gold-500/[0.06] px-3 py-2 text-xs leading-5 text-stone-400">
+          {locale === "zh"
+            ? "机器成色、批次、报价有效期和适用质保将在书面报价中确认。"
+            : "Condition, batch, quote validity and applicable warranty are confirmed in writing."}
+        </p>
         <ButtonLink href={contactHref} icon={ArrowRight} className="w-full">
           {t.common.requestQuote}
         </ButtonLink>

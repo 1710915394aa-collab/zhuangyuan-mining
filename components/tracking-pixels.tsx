@@ -1,4 +1,8 @@
+"use client";
+
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const tiktokPixelId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
@@ -7,6 +11,25 @@ const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 
 export function TrackingPixels() {
   const googleId = googleMeasurementId || googleAdsId;
+  const pathname = usePathname();
+  const firstPage = useRef(true);
+
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+      return;
+    }
+
+    const trackingWindow = window as typeof window & {
+      gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
+      fbq?: (command: string, eventName: string) => void;
+      ttq?: { page?: () => void };
+    };
+
+    trackingWindow.gtag?.("event", "page_view", { page_path: pathname });
+    trackingWindow.fbq?.("track", "PageView");
+    trackingWindow.ttq?.page?.();
+  }, [pathname]);
 
   return (
     <>
