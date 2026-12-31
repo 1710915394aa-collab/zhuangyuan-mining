@@ -23,7 +23,8 @@ import {
 import { ButtonLink } from "@/components/button-link";
 import { FacilityVideoCard } from "@/components/facility-video-card";
 import { MotionReveal } from "@/components/motion-reveal";
-import { products, siteUrl, whatsappDisplay, whatsappNumber } from "@/lib/content";
+import { siteUrl, whatsappDisplay, whatsappNumber } from "@/lib/content";
+import { featuredQuotes, formatUsd, quoteCondition, quoteHashrate, quoteLabel } from "@/lib/pricing";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -31,7 +32,6 @@ type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
-const hotMinerIds = ["s21-200t", "s19k-pro-120t", "whatsminer-m60s", "s21-xp"];
 const trustIcons = [Boxes, TestTube2, Clock3, Globe2, Zap, Headphones];
 const hostingIcons = [Zap, ShieldCheck, MonitorCheck, Wrench, Globe2];
 const assuranceIcons = [Banknote, BadgeCheck, ClipboardCheck, PackageCheck];
@@ -42,9 +42,9 @@ const realSiteImages = [
   "/images/mining-farm-hero.jpg"
 ];
 const logisticsImages = [
-  "/images/logistics/air-freight-loading.jpg",
-  "/images/logistics/shipment-preparation.jpg",
-  "/images/logistics/container-port-wide.jpg"
+  "/images/logistics/pexels-air-cargo.jpg",
+  "/images/logistics/pexels-pallets.jpg",
+  "/images/logistics/pexels-delivery.jpg"
 ];
 const verificationVideoAssets = [
   {
@@ -82,7 +82,7 @@ const homeCopy = {
     yes: "Yes",
     no: "No",
     mediaLabel: "Facility media",
-    heroBadges: ["Daily Updated Price", "Global Shipping", "Hosting Available", "Video Test Before Delivery"],
+    heroBadges: ["Miner Quotes", "Global Shipping", "Hosting Available", "Video Test Before Delivery"],
     heroStats: [
       ["Today quote", "S21 / S19 / M60"],
       ["Inspection", "Video before shipping"],
@@ -95,7 +95,7 @@ const homeCopy = {
       eyebrow: "Trust",
       title: "Why Choose Zhongyuan",
       subtitle:
-        "A conversion-focused supply process built for overseas buyers who need real stock, proof, logistics and responsive communication.",
+        "For overseas buyers, we coordinate batch confirmation, inspection evidence, shipping and follow-up communication.",
       items: [
         ["Real warehouse in China", "Stock handling, packaging and shipment coordination from China-based operations."],
         ["Professional ASIC testing team", "Startup checks, hashrate verification and video evidence before delivery."],
@@ -113,8 +113,8 @@ const homeCopy = {
     ],
     miners: {
       eyebrow: "Hot ASIC Miners",
-      title: "Daily Price For In-Demand Models",
-      subtitle: "Modern ASIC miner cards designed for fast B2B inquiry flow. Request the latest price before stock changes.",
+      title: "Featured Miner Quotes",
+      subtitle: "Compare quoted models and request a written offer for your required quantity.",
       hashrate: "Hashrate",
       power: "Power consumption",
       hosting: "Hosting available"
@@ -144,7 +144,7 @@ const homeCopy = {
       title: "Delivery Workflows For Overseas Orders",
       subtitle:
         "Representative logistics workflows are shown below. Order-specific quantities, routes, packing evidence and tracking are confirmed during quotation.",
-      mediaNote: "Illustrative logistics photography from Unsplash and Pexels. Order-specific proof is provided separately.",
+      mediaNote: "Illustrative logistics photography from Pexels. Order-specific proof is provided separately.",
       items: [
         ["Air freight batch", "Central Asia", "Pre-shipment testing, export packing and tracking coordination"],
         ["Bulk pallet order", "Africa", "Batch identification, protective packing and customs-document support"],
@@ -275,7 +275,7 @@ const homeCopy = {
       eyebrow: "出口物流",
       title: "海外订单交付流程",
       subtitle: "以下展示典型物流方案。具体订单数量、路线、包装证明和跟踪信息会在报价阶段确认。",
-      mediaNote: "物流示意图片来源于 Unsplash 和 Pexels，具体订单证明会单独提供。",
+      mediaNote: "物流示意图片来源于 Pexels，具体订单证明会单独提供。",
       items: [
         ["空运批次", "中亚地区", "发货前测试、出口包装和跟踪协调"],
         ["托盘批量订单", "非洲地区", "批次识别、防护包装和清关资料支持"],
@@ -358,10 +358,7 @@ export default async function HomePage({ params }: PageProps) {
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale as Locale;
   const copy = homeCopy[locale];
-  const hotMiners = hotMinerIds
-    .map((id) => products.find((product) => product.id === id))
-    .filter(Boolean)
-    .map((product) => product!);
+  const hotMiners = featuredQuotes;
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -508,24 +505,16 @@ export default async function HomePage({ params }: PageProps) {
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {hotMiners.map((product, index) => (
-              <MotionReveal key={product.id} delay={index * 0.05}>
+              <MotionReveal key={quoteLabel(product)} delay={index * 0.05}>
                 <article className="surface-panel flex h-full flex-col rounded-lg p-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase text-gold-500">{product.category}</p>
-                      <h3 className="mt-2 text-2xl font-semibold text-white">{product.model}</h3>
-                    </div>
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-200">
-                      {copy.quote}
-                    </span>
-                  </div>
+                  <p className="text-xs font-semibold uppercase text-gold-500">{product.coin} · {quoteCondition(product.condition, locale)}</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-white">{product.model}</h3>
                   <dl className="mt-6 grid gap-3 text-sm">
-                    <Spec label={copy.miners.hashrate} value={product.hashRate} />
-                    <Spec label={copy.miners.power} value={product.power} />
-                    <Spec label={copy.miners.hosting} value={product.hostingAvailable ? copy.yes : copy.no} />
+                    <Spec label={copy.miners.hashrate} value={quoteHashrate(product)} />
+                    <Spec label={locale === "zh" ? "参考报价" : "Quoted price"} value={formatUsd(product.priceUsd) + " USD"} />
                   </dl>
                   <div className="mt-auto pt-6">
-                    <ButtonLink href={`${localizedPath(locale, "/contact")}?product=${encodeURIComponent(product.model)}`} icon={ArrowRight} className="w-full">
+                    <ButtonLink href={localizedPath(locale, "/contact") + "?from=homepage-featured&product=" + encodeURIComponent(quoteLabel(product))} icon={ArrowRight} className="w-full">
                       {copy.latestPrice}
                     </ButtonLink>
                   </div>

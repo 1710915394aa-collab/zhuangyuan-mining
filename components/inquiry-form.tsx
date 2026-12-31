@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { MessageCircle, Send } from "lucide-react";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { type FormEvent, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
 import { dict, products, whatsappNumber } from "@/lib/content";
+import { minerQuotes, quoteLabel } from "@/lib/pricing";
 import { trackLead } from "@/lib/tracking";
 
 type InquiryKind = "quote" | "hosting" | "contact";
@@ -14,11 +15,12 @@ type InquiryFormProps = {
   locale: Locale;
   kind: InquiryKind;
   defaultProduct?: string;
+  entrySource?: string;
 };
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormProps) {
+export function InquiryForm({ locale, kind, defaultProduct = "", entrySource }: InquiryFormProps) {
   const t = dict[locale];
   const [status, setStatus] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
@@ -47,7 +49,7 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
           ...payload,
           kind,
           locale,
-          source: "website",
+          source: entrySource ? entrySource.trim().slice(0, 100) : kind === "hosting" ? "hosting" : "website",
           page_url: typeof window !== "undefined" ? window.location.href : ""
         })
       });
@@ -103,10 +105,16 @@ export function InquiryForm({ locale, kind, defaultProduct = "" }: InquiryFormPr
               className="min-h-12 rounded-lg border border-white/10 bg-black/50 px-3 text-sm text-white outline-none focus:border-gold-500/60"
             >
               <option value="">{locale === "zh" ? "请选择产品" : "Select product"}</option>
-              {products.map((product) => (
-                <option key={product.id} value={product.model}>
-                  {product.model}
+              {minerQuotes.map((quote) => (
+                <option key={quoteLabel(quote)} value={quoteLabel(quote)}>
+                  {quoteLabel(quote)}
                 </option>
+              ))}
+              {defaultProduct && !minerQuotes.some((quote) => quoteLabel(quote) === defaultProduct) && (
+                <option value={defaultProduct}>{defaultProduct}</option>
+              )}
+              {products.filter((product) => product.model !== defaultProduct).map((product) => (
+                <option key={product.id} value={product.model}>{product.model}</option>
               ))}
             </select>
           </label>

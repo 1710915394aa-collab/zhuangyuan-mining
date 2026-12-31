@@ -62,6 +62,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          {article.sources && <div className="mt-8 border-t border-white/10 pt-5">
+            <h2 className="text-lg font-semibold text-white">{locale === "zh" ? "参考资料" : "Sources"}</h2>
+            <ul className="mt-3 grid gap-2">{article.sources.map((source) => (
+              <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="text-sm text-gold-100 underline">{source.label}</a></li>
+            ))}</ul>
+          </div>}
           <div className="mt-8 flex flex-wrap gap-2">
             {article.keywords.map((keyword) => (
               <span key={keyword} className="rounded-full border border-gold-500/20 bg-gold-500/10 px-3 py-1 text-xs text-gold-100">

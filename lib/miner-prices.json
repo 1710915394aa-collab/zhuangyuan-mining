@@ -1,0 +1,370 @@
+[
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "A15XP",
+    "hashrate": 206.0,
+    "unit": "TH/s",
+    "priceUsd": 1060.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "A15 Pro",
+    "hashrate": 218.0,
+    "unit": "TH/s",
+    "priceUsd": 1250.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "1566HS",
+    "hashrate": 347.0,
+    "unit": "TH/s",
+    "priceUsd": 1698.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "A15 Pro",
+    "hashrate": 218.0,
+    "unit": "TH/s",
+    "priceUsd": 1015.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "A15XP",
+    "hashrate": 206.0,
+    "unit": "TH/s",
+    "priceUsd": 855.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "",
+    "model": "Avalon Q",
+    "hashrate": 90.0,
+    "unit": "TH/s",
+    "priceUsd": 772.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1246",
+    "hashrate": 90.0,
+    "unit": "TH/s",
+    "priceUsd": 58.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1346",
+    "hashrate": 104.0,
+    "unit": "TH/s",
+    "priceUsd": 79.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1346",
+    "hashrate": 107.0,
+    "unit": "TH/s",
+    "priceUsd": 89.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1346",
+    "hashrate": 110.0,
+    "unit": "TH/s",
+    "priceUsd": 102.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1346",
+    "hashrate": 113.0,
+    "unit": "TH/s",
+    "priceUsd": 107.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1346",
+    "hashrate": 116.0,
+    "unit": "TH/s",
+    "priceUsd": 120.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1446",
+    "hashrate": 133.0,
+    "unit": "TH/s",
+    "priceUsd": 219.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1466",
+    "hashrate": 150.0,
+    "unit": "TH/s",
+    "priceUsd": 310.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1466",
+    "hashrate": 159.0,
+    "unit": "TH/s",
+    "priceUsd": 386.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1566",
+    "hashrate": 197.0,
+    "unit": "TH/s",
+    "priceUsd": 725.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "1566",
+    "hashrate": 200.0,
+    "unit": "TH/s",
+    "priceUsd": 745.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S19k Pro",
+    "hashrate": 120.0,
+    "unit": "TH/s",
+    "priceUsd": 190.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "T21",
+    "hashrate": 190.0,
+    "unit": "TH/s",
+    "priceUsd": 460.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S21",
+    "hashrate": 200.0,
+    "unit": "TH/s",
+    "priceUsd": 550.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S21+",
+    "hashrate": 235.0,
+    "unit": "TH/s",
+    "priceUsd": 920.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S21 XP",
+    "hashrate": 270.0,
+    "unit": "TH/s",
+    "priceUsd": 2720.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S19 XP Hyd",
+    "hashrate": 257.0,
+    "unit": "TH/s",
+    "priceUsd": 540.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S19 XP+ Hyd",
+    "hashrate": 279.0,
+    "unit": "TH/s",
+    "priceUsd": 710.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S19 XP+ Hyd",
+    "hashrate": 293.0,
+    "unit": "TH/s",
+    "priceUsd": 780.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "New",
+    "model": "S19 Pro Hyd",
+    "hashrate": 198.0,
+    "unit": "TH/s",
+    "priceUsd": 245.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19 XP Hyd",
+    "hashrate": 251.0,
+    "unit": "TH/s",
+    "priceUsd": 380.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19 XP Hyd",
+    "hashrate": 257.0,
+    "unit": "TH/s",
+    "priceUsd": 410.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S21 XP Hyd",
+    "hashrate": 279.0,
+    "unit": "TH/s",
+    "priceUsd": 567.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S21 XP Hyd",
+    "hashrate": 293.0,
+    "unit": "TH/s",
+    "priceUsd": 720.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19 Pro Hyd",
+    "hashrate": 198.0,
+    "unit": "TH/s",
+    "priceUsd": 189.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19 Pro Hyd",
+    "hashrate": 184.0,
+    "unit": "TH/s",
+    "priceUsd": 168.0
+  },
+  {
+    "coin": "LTC/DOGE",
+    "condition": "New",
+    "model": "L7",
+    "hashrate": 9050.0,
+    "unit": "MH/s",
+    "priceUsd": 420.0
+  },
+  {
+    "coin": "LTC/DOGE",
+    "condition": "New",
+    "model": "L9",
+    "hashrate": 16.0,
+    "unit": "GH/s",
+    "priceUsd": 1550.0
+  },
+  {
+    "coin": "LTC/DOGE",
+    "condition": "Used",
+    "model": "L7",
+    "hashrate": 9050.0,
+    "unit": "MH/s",
+    "priceUsd": 305.0
+  },
+  {
+    "coin": "LTC/DOGE",
+    "condition": "Used",
+    "model": "L9",
+    "hashrate": 16.0,
+    "unit": "GH/s",
+    "priceUsd": 1390.0
+  },
+  {
+    "coin": "LTC/DOGE",
+    "condition": "Used",
+    "model": "DG1+",
+    "hashrate": 14.0,
+    "unit": "GH/s",
+    "priceUsd": 455.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S21+",
+    "hashrate": 235.0,
+    "unit": "TH/s",
+    "priceUsd": 865.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "T21",
+    "hashrate": 190.0,
+    "unit": "TH/s",
+    "priceUsd": 378.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S21",
+    "hashrate": 200.0,
+    "unit": "TH/s",
+    "priceUsd": 470.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19 XP",
+    "hashrate": 141.0,
+    "unit": "TH/s",
+    "priceUsd": 205.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19k Pro",
+    "hashrate": 120.0,
+    "unit": "TH/s",
+    "priceUsd": 137.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19",
+    "hashrate": 95.0,
+    "unit": "TH/s",
+    "priceUsd": 60.0
+  },
+  {
+    "coin": "BTC",
+    "condition": "Used",
+    "model": "S19j Pro",
+    "hashrate": 104.0,
+    "unit": "TH/s",
+    "priceUsd": 75.0
+  },
+  {
+    "coin": "ZEC",
+    "condition": "",
+    "model": "Z15K",
+    "hashrate": 565.0,
+    "unit": "k",
+    "priceUsd": 3650.0
+  },
+  {
+    "coin": "ZEC",
+    "condition": "",
+    "model": "Z15 Pro",
+    "hashrate": 840.0,
+    "unit": "k",
+    "priceUsd": 8200.0
+  }
+]

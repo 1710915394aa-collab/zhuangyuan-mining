@@ -1,3 +1,5 @@
+import { minerQuotes } from "@/lib/pricing";
+import { quoteSlug } from "@/lib/product-reference";
 import type { MetadataRoute } from "next";
 import { blogArticles, siteUrl } from "@/lib/content";
 import { locales } from "@/lib/i18n";
@@ -42,5 +44,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.type === "product" ? 0.85 : 0.9
   }));
 
-  return [...pages, ...posts, ...landingPages];
+  const productPages = locales.flatMap((locale) => minerQuotes.map((q) => ({
+    url: siteUrl + "/" + locale + "/products/" + quoteSlug(q),
+    changeFrequency: "weekly" as const,
+    priority: 0.75
+  })));
+  return [...pages, ...posts, ...productPages, ...landingPages];
 }

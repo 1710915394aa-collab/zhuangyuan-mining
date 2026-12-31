@@ -1,7 +1,7 @@
-import { Filter, PackageSearch } from "lucide-react";
+import { PackageSearch } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/product-card";
-import { dict, products } from "@/lib/content";
+import { PriceList } from "@/components/price-list";
+import { dict } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
 
@@ -28,7 +28,6 @@ export default async function ProductsPage({ params }: PageProps) {
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale as Locale;
   const t = dict[locale];
-  const categories = ["Antminer", "Whatsminer"] as const;
 
   return (
     <div className="bg-ink-950">
@@ -44,23 +43,7 @@ export default async function ProductsPage({ params }: PageProps) {
       </section>
 
       <section className="section-shell py-14">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm text-stone-300">
-            <Filter className="size-4 text-gold-500" aria-hidden="true" />
-            {t.common.category}
-          </span>
-          {categories.map((category) => (
-            <span key={category} className="rounded-lg border border-gold-500/25 bg-gold-500/10 px-4 py-2 text-sm font-semibold text-gold-100">
-              {category}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} locale={locale} />
-          ))}
-        </div>
+        <PriceList locale={locale} />
       </section>
     </div>
   );

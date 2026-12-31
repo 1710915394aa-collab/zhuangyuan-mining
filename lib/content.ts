@@ -1,3 +1,4 @@
+import { additionalArticles } from "./additional-articles";
 import {
   Award,
   Bolt,
@@ -226,7 +227,7 @@ export const dict = {
     },
     pages: {
       productsTitle: "ASIC Miner Products",
-      productsSub: "Antminer and Whatsminer supply for retail, wholesale and hosted deployment.",
+      productsSub: "Browse SHA-256, Scrypt and ZEC miner quotes by model and condition.",
       hostingTitle: "Mining Hosting Service",
       hostingSub: "From $0.04/kWh electricity, engineered for stable long-term mining operation.",
       calculatorTitle: "Bitcoin Mining Profit Calculator",
@@ -234,7 +235,7 @@ export const dict = {
       aboutTitle: "About Zhongyuan Technology",
       aboutSub: "A professional ASIC miner supplier focused on procurement, hosting, logistics and after-sales support.",
       blogTitle: "Bitcoin Mining Insights",
-      blogSub: "SEO articles for ASIC selection, hosting cost and mining profitability.",
+      blogSub: "Practical guides to ASIC selection, hosting costs and mining estimates.",
       contactTitle: "Contact Zhongyuan Technology",
       contactSub: "Request a quote for miners, hosting, global shipping or bulk supply."
     }
@@ -324,7 +325,7 @@ export const dict = {
     },
     pages: {
       productsTitle: "ASIC 矿机产品",
-      productsSub: "供应 Antminer 与 Whatsminer 系列，支持零售、批发与托管部署。",
+      productsSub: "按型号和成色查看 BTC、LTC/DOGE 与 ZEC 矿机报价。",
       hostingTitle: "矿机托管服务",
       hostingSub: "电价低至 $0.04/kWh，为长期稳定挖矿运行而设计。",
       calculatorTitle: "比特币挖矿收益计算器",
@@ -332,7 +333,7 @@ export const dict = {
       aboutTitle: "关于中源科技",
       aboutSub: "专注 ASIC 矿机供应、托管、物流与售后支持的专业服务商。",
       blogTitle: "比特币挖矿资讯",
-      blogSub: "围绕矿机选择、托管成本和挖矿收益的 SEO 内容。",
+      blogSub: "矿机选购、托管成本与挖矿收益估算指南。",
       contactTitle: "联系中源科技",
       contactSub: "咨询矿机、托管、全球发货或批量采购报价。"
     }
@@ -346,10 +347,11 @@ export type BlogArticle = {
   title: Record<Locale, string>;
   excerpt: Record<Locale, string>;
   keywords: string[];
+  sources?: Array<{ label: string; url: string }>;
   content: Record<Locale, string[]>;
 };
 
-export const blogArticles: BlogArticle[] = [
+const baseBlogArticles: BlogArticle[] = [
   {
     slug: "best-bitcoin-miner-2026",
     publishedAt: "2026-02-18",
@@ -443,6 +445,8 @@ export const blogArticles: BlogArticle[] = [
     }
   }
 ];
+
+export const blogArticles: BlogArticle[] = [...additionalArticles, ...baseBlogArticles];
 
 export const benefitIcons = [Globe2, Award, Boxes, Wrench, ShieldCheck, Headphones];
 export const shippingIcons = [Ship, PackageCheck, ShieldCheck];

@@ -15,7 +15,7 @@ import { createMetadata } from "@/lib/metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ product?: string }>;
+  searchParams?: Promise<{ product?: string; from?: string; utm_source?: string }>;
 };
 
 export async function generateMetadata({ params }: PageProps) {
@@ -101,7 +101,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
               ))}
             </ul>
           </aside>
-          <InquiryForm locale={locale} kind="contact" defaultProduct={query.product || ""} />
+          <InquiryForm locale={locale} kind="contact" defaultProduct={query.product || ""} entrySource={query.utm_source || query.from} />
         </div>
       </section>
     </div>

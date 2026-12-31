@@ -53,15 +53,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           type="button"
           className="grid size-10 place-items-center rounded-lg border border-white/10 text-stone-100 lg:hidden"
           onClick={() => setOpen((value) => !value)}
-          aria-label="Toggle navigation"
+          aria-label={locale === "zh" ? "展开或收起导航" : "Toggle navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
         </button>
       </div>
 
       {open ? (
-        <div className="border-t border-white/10 bg-ink-950 lg:hidden">
-          <nav className="section-shell grid gap-1 py-4" aria-label="Mobile navigation">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink-950 lg:hidden">
+          <nav id="mobile-navigation" className="section-shell grid gap-1 py-4" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link
                 key={item.key}
